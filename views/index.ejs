@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Location Tracking</title>
+    <link rel="stylesheet" href="/Css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <div class="brand-block">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <div>
+                    <p class="eyebrow">Real-time tracking</p>
+                    <h1>Monitor live movement with a clean, professional dashboard.</h1>
+                </div>
+            </div>
+            <div class="status-chip" id="connection-status">Connecting</div>
+        </header>
+
+        <main class="dashboard-grid">
+            <section class="panel overview-panel">
+                <div class="panel-header">
+                    <p class="section-label">Session overview</p>
+                    <h2>Everything updates as devices move.</h2>
+                </div>
+
+                <p class="overview-copy">
+                    The map stays in sync with every connected client while the side panel gives you quick live context.
+                </p>
+
+                <div class="metric-grid">
+                    <article class="metric-card">
+                        <span class="metric-label">Active devices</span>
+                        <strong class="metric-value" id="peer-count">00</strong>
+                        <span class="metric-note">connected right now</span>
+                    </article>
+
+                    <article class="metric-card">
+                        <span class="metric-label">Map state</span>
+                        <strong class="metric-value" id="map-state">Waiting</strong>
+                        <span class="metric-note">live position feed</span>
+                    </article>
+                </div>
+
+                <div class="summary-card">
+                    <span class="summary-label">Current coordinates</span>
+                    <strong id="coordinates">--</strong>
+                    <small id="last-updated">No update yet</small>
+                </div>
+
+                <div class="name-card">
+                    <div>
+                        <span class="summary-label">Display name</span>
+                        <strong>Set a name before sharing your location.</strong>
+                        <p>Your name will appear on the map label so every user is easy to recognize.</p>
+                    </div>
+
+                    <div class="name-form">
+                        <input id="name-input" type="text" placeholder="Enter your name" maxlength="24" autocomplete="nickname" />
+                        <button class="name-button" id="name-submit-button" type="button">Start tracking</button>
+                        <span class="name-feedback" id="name-feedback" aria-live="polite">Name not set yet</span>
+                    </div>
+                </div>
+
+                <div class="share-card">
+                    <div>
+                        <span class="summary-label">Share link</span>
+                        <strong>Invite others to view this live map.</strong>
+                        <p>Copy the page link or use the native share sheet to send it instantly.</p>
+                    </div>
+
+                    <div class="share-actions">
+                        <button class="share-button" id="share-link-button" type="button">Share link</button>
+                        <span class="share-feedback" id="share-feedback" aria-live="polite">Ready to share</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel map-panel">
+                <div class="panel-header map-header">
+                    <div>
+                        <p class="section-label">Live map</p>
+                        <h2>Track the latest location on the map.</h2>
+                    </div>
+                    <span class="map-tag">OpenStreetMap</span>
+                </div>
+
+                <div class="map-stage">
+                    <div id="map"></div>
+                    <div class="map-float-card">
+                        <span>Location broadcast</span>
+                        <strong>Enabled</strong>
+                        <p>Your browser sends coordinates to the shared map in real time.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet-src.min.js" integrity="sha512-3/WyQrhTdqSVmSifQS62akgtNBhZha2lS44TnoN9Jk3J01FvsKK4suVmz6t5FtccGb5iJw58GoFhBjPE5EPc8Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/Js/script.js"></script>
+</body>
+</html>
